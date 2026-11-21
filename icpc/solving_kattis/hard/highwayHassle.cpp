@@ -14,7 +14,7 @@ int main(void) {
 
         vector<int> pumps(n+1, -1);
         vector<long long> cost(n+1, 1e9);
-        vector<vector<pair<int,int>>> adj(n);
+        vector<vector<pair<int,int>>> adj(n+1);
         priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
         
         for (int j = 0; j < m; j++) {
@@ -33,14 +33,15 @@ int main(void) {
         pq.push({0, src});
 
         while (!pq.empty()) {
-            auto [u, cof] = pq.top(); pq.pop();
+            auto [cof, u] = pq.top(); pq.pop();
 
             if (cof < cost[u]) continue;
 
             for (auto &[v, fuelNeed]: adj[u]) {
+
                 if (fuelNeed > fuel) continue;
 
-                if (fuelNeed * pumps[u] + cof < cost[u]) {
+                if ((pumps[u] != -1) && (fuelNeed * pumps[u] + cof < cost[v])   ) {
                     cost[v] = fuelNeed * pumps[u] + cof;
                     pq.push({cost[v], v});
                 }
@@ -48,10 +49,8 @@ int main(void) {
 
         }
 
-        for (auto x: cost) {
-            cout << x << " ";
-        }
-        cout << '\n';
+
+        cout << cost[dst] << '\n';
 
 
     }

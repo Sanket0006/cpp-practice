@@ -1,0 +1,1 @@
+git config --global alias.check '!git fetch -q && behind=$(git rev-list --count HEAD..@{u}) && if [ "$behind" -gt 0 ]; then echo "You can git pull ($behind new commit(s))"; else echo "You are up to date"; fi && echo "Last remote commit: $(git log -1 @{u} --oneline)"'

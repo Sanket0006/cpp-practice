@@ -1,6 +1,16 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+void path(vector<int> &parent, int u) {
+    if (u == 1) {
+        cout << u << ' ';
+        return;
+    }
+    path(parent, parent[u]);
+    cout << u << ' ';
+}
+
+
 int main(void) {
     ios::sync_with_stdio(0);
     cin.tie(0);
@@ -15,9 +25,9 @@ int main(void) {
     }
 
     priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
-    vector<long long> dist(n+1, 1e9);
+    vector<long long> dist(n+1, (long long)1e16);
 
-    vector<pair<int, bool>> track;
+    vector<int> parent(n+1, -1);
 
     pq.push({0,1});
     dist[1] = 0;
@@ -31,18 +41,14 @@ int main(void) {
             if (d + w < dist[v]) {
                 dist[v] = d + w;
                 pq.push({dist[v], v});
-                track.push_back({v,track.size()});
-            }
-            else {
-                
+                parent[v] = u;
             }
         }
     }
-
-    for (auto &x: track) {
-        cout << x.first << x.second << " ";
+    if (dist[n] == (long long) 1e16) {
+        cout << -1;
+        return 0;
     }
+    path(parent, n);
     cout << '\n';
-
-
 }
